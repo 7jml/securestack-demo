@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="X-Frame-Options" content="DENY">
+  <meta name="referrer" content="no-referrer">
+  <title>SecureStack — Cybersecurity Awareness</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0c0f;
+      --surface: #0f1318;
+      --border: #1a2230;
+      --accent: #00ff88;
+      --accent2: #0af;
+      --red: #ff3e3e;
+      --text: #c8d8e8;
+      --muted: #4a6070;
+      --mono: 'Share Tech Mono', monospace;
+      --sans: 'Rajdhani', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Grid background */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .scanline {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0,0,0,0.08) 2px,
+        rgba(0,0,0,0.08) 4px
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      background: rgba(10,12,15,0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-family: var(--mono);
+      font-size: 18px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,255,136,0.4); }
+      50% { opacity: 0.6; box-shadow: 0 0 0 8px rgba(0,255,136,0); }
+    }
+
+    .header-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 1px;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      z-index: 10;
+      padding: 80px 48px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+      animation: fadeUp 0.8s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-label {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-label::before {
+      content: '';
+      width: 32px; height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(38px, 6vw, 72px);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -1px;
+      color: #fff;
+      margin-bottom: 20px;
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 18px;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+
+    .badge-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border: 1px solid;
+      border-radius: 2px;
+    }
+
+    .badge-green { border-color: var(--accent); color: var(--accent); }
+    .badge-blue { border-color: var(--accent2); color: var(--accent2); }
+    .badge-red { border-color: var(--red); color: var(--red); }
+
+    /* Section */
+    .section {
+      position: relative;
+      z-index: 10;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 48px 80px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 8px;
+      border-radius: 2px;
+    }
+
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #fff;
+      text-transform: uppercase;
+    }
+
+    /* Threat cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 28px;
+      transition: background 0.2s;
+      cursor: default;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .card:hover { background: #131820; }
+
+    .card-icon {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: var(--mono);
+      font-size: 13px;
+      color: var(--accent);
+      letter-spacing: 2px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* CIA Triad */
+    .triad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .triad-item {
+      background: var(--surface);
+      padding: 36px 28px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .triad-item:hover { background: #131820; }
+
+    .triad-letter {
+      font-family: var(--mono);
+      font-size: 52px;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+
+    .triad-letter.c { color: var(--accent); }
+    .triad-letter.i { color: var(--accent2); }
+    .triad-letter.a { color: var(--red); }
+
+    .triad-name {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 10px;
+    }
+
+    .triad-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* Security measures table */
+    .measures {
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .measure-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.2s;
+    }
+
+    .measure-row:last-child { border-bottom: none; }
+    .measure-row:hover { background: #131820; }
+
+    .measure-label {
+      padding: 20px 24px;
+      border-right: 1px solid var(--border);
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+    }
+
+    .measure-text {
+      padding: 20px 24px;
+      font-size: 15px;
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .measure-text strong { color: #fff; }
+
+    /* Terminal block */
+    .terminal {
+      background: #050709;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .terminal-bar {
+      background: #0f1318;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; }
+    .dot-y { background: #febc2e; }
+    .dot-g { background: #28c840; }
+
+    .terminal-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: 8px;
+    }
+
+    .terminal-body {
+      padding: 20px 24px;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 2;
+      color: #8ca0b0;
+    }
+
+    .cmd { color: var(--accent); }
+    .val { color: var(--accent2); }
+    .comment { color: var(--muted); }
+
+    /* Best practices */
+    .practices {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .practice {
+      border: 1px solid var(--border);
+      padding: 20px;
+      background: var(--surface);
+      transition: border-color 0.2s, background 0.2s;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .practice:hover {
+      border-color: rgba(0,255,136,0.3);
+      background: #131820;
+    }
+
+    .practice-icon { font-size: 24px; margin-bottom: 10px; }
+    .practice-title {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .practice p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+    /* Profile */
+    .profile-box {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px;
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #000;
+      font-family: var(--mono);
+      flex-shrink: 0;
+    }
+
+    .profile-info h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1px;
+    }
+
+    .profile-info p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.6;
+    }
+
+    .profile-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      padding: 3px 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      letter-spacing: 1px;
+      border-radius: 2px;
+    }
+
+    /* Divider */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 0 48px 60px;
+    }
+
+    /* Footer */
+    footer {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--border);
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    footer p {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+    }
+
+    .status-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @media (max-width: 700px) {
+      header, .hero, .section, .divider, footer { padding-left: 20px; padding-right: 20px; }
+      .triad { grid-template-columns: 1fr; }
+      .measure-row { grid-template-columns: 1fr; }
+      .measure-label { border-right: none; border-bottom: 1px solid var(--border); }
+      .profile-box { flex-direction: column; gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="scanline"></div>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    SECURESTACK
+  </div>
+  <div class="header-tag">IPSR INTERNSHIP // CLOUD DEVOPS & CYBERSECURITY</div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-label">Mission — Deploy, Defend, Demonstrate</div>
+  <h1>Cybersecurity<br><span>Awareness</span> Hub</h1>
+  <p class="hero-sub">
+    A secure, publicly deployed web application demonstrating core cybersecurity principles,
+    threat awareness, and best practices in cloud deployment.
+  </p>
+  <div class="badge-row">
+    <div class="badge badge-green">✓ HTTPS ENFORCED</div>
+    <div class="badge badge-blue">✓ MFA ENABLED</div>
+    <div class="badge badge-green">✓ ACCESS CONTROLLED</div>
+    <div class="badge badge-red">✓ THREATS MITIGATED</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CIA Triad -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">01</span>
+    <h2>The CIA Triad</h2>
+  </div>
+  <div class="triad">
+    <div class="triad-item">
+      <div class="triad-letter c">C</div>
+      <div class="triad-name">Confidentiality</div>
+      <p class="triad-desc">Data is accessible only to authorized users. Achieved through encryption, access controls, and authentication mechanisms.</p>
+    </div>
+    <div class="triad-item">
+      <div class="triad-letter i">I</div>
+      <div class="triad-name">Integrity</div>
+      <p class="triad-desc">Data remains accurate and unaltered. Achieved through hashing (SHA-256), version control, and digital signatures.</p>
+    </div>
+    <div class="triad-item">
+      <div class="triad-letter a">A</div>
+      <div class="triad-name">Availability</div>
+      <p class="triad-desc">Systems are accessible when needed. Achieved through redundancy, DDoS protection, and reliable cloud infrastructure.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Threats -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">02</span>
+    <h2>Common Cyber Threats</h2>
+  </div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🎣</div>
+      <div class="card-title">PHISHING</div>
+      <p>Fake emails or websites designed to steal credentials. Attackers impersonate trusted sources to trick users into revealing sensitive data.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">💥</div>
+      <div class="card-title">DDoS ATTACK</div>
+      <p>Distributed Denial of Service — floods a server with traffic from multiple systems to make it unavailable to legitimate users.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <div class="card-title">BRUTE FORCE</div>
+      <p>Repeatedly trying password combinations until the correct one is found. Mitigated by strong passwords, MFA, and account lockouts.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🕵️</div>
+      <div class="card-title">MITM ATTACK</div>
+      <p>Man-in-the-Middle — attacker secretly intercepts communication between two parties. Prevented by HTTPS and end-to-end encryption.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🐛</div>
+      <div class="card-title">MALWARE</div>
+      <p>Malicious software including viruses, ransomware, trojans and worms designed to damage, steal or gain unauthorized access.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎭</div>
+      <div class="card-title">SOCIAL ENGINEERING</div>
+      <p>Psychological manipulation of people to reveal confidential information. No technical exploit needed — targets the human factor.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Security Measures -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">03</span>
+    <h2>Security Measures Implemented</h2>
+  </div>
+  <div class="measures">
+    <div class="measure-row">
+      <div class="measure-label">HTTPS / TLS</div>
+      <div class="measure-text"><strong>Encryption in Transit</strong> — All traffic is encrypted using TLS via GitHub Pages. Prevents MITM attacks and data interception.</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">MFA</div>
+      <div class="measure-text"><strong>Multi-Factor Authentication</strong> — GitHub account secured with 2FA. Blocks brute force and credential theft attacks.</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">ACCESS CONTROL</div>
+      <div class="measure-text"><strong>Role-Based Access</strong> — Only the owner can push to the repository. No unauthorized modification of the application is possible.</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">FIREWALL / DDoS</div>
+      <div class="measure-text"><strong>Network Protection</strong> — GitHub's infrastructure includes built-in network-level firewall and DDoS mitigation systems.</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">INPUT VALIDATION</div>
+      <div class="measure-text"><strong>No Attack Surface</strong> — Static site with no dynamic inputs. Eliminates XSS, SQL Injection, and command injection attack vectors entirely.</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">PATCHING</div>
+      <div class="measure-text"><strong>Managed Platform</strong> — GitHub Pages infrastructure is maintained and regularly patched by GitHub, Inc. No manual patching required.</div>
+    </div>
+    <div class="measure-row">
+      <div class="measure-label">SECURITY HEADERS</div>
+      <div class="measure-text"><strong>HTTP Headers</strong> — Meta tags enforce X-Content-Type-Options, X-Frame-Options (DENY), and no-referrer policy to prevent clickjacking and MIME sniffing.</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Terminal Block -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">04</span>
+    <h2>Deployment Configuration</h2>
+  </div>
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <div class="terminal-label">deployment-config.yml — GitHub Pages</div>
+    </div>
+    <div class="terminal-body">
+      <div><span class="comment"># Platform: GitHub Pages (cloud hosting)</span></div>
+      <div><span class="comment"># URL: https://[username].github.io/securestack-demo</span></div>
+      <div>&nbsp;</div>
+      <div><span class="cmd">HTTPS:</span> <span class="val">enforced (automatic)</span></div>
+      <div><span class="cmd">Branch:</span> <span class="val">main (protected)</span></div>
+      <div><span class="cmd">Visibility:</span> <span class="val">public</span></div>
+      <div><span class="cmd">Auth:</span> <span class="val">MFA enabled on owner account</span></div>
+      <div><span class="cmd">DDoS Protection:</span> <span class="val">GitHub infrastructure</span></div>
+      <div><span class="cmd">Uptime SLA:</span> <span class="val">99.9%</span></div>
+      <div>&nbsp;</div>
+      <div><span class="comment"># Security headers (meta tags)</span></div>
+      <div><span class="cmd">X-Content-Type-Options:</span> <span class="val">nosniff</span></div>
+      <div><span class="cmd">X-Frame-Options:</span> <span class="val">DENY</span></div>
+      <div><span class="cmd">Referrer-Policy:</span> <span class="val">no-referrer</span></div>
+      <div>&nbsp;</div>
+      <div><span class="comment"># Status: ✓ LIVE AND SECURE</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- Best Practices -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">05</span>
+    <h2>Cybersecurity Best Practices</h2>
+  </div>
+  <div class="practices">
+    <div class="practice">
+      <div class="practice-icon">🔑</div>
+      <div class="practice-title">STRONG PASSWORDS</div>
+      <p>Use long, complex, unique passwords for every account. Avoid reusing credentials across services.</p>
+    </div>
+    <div class="practice">
+      <div class="practice-icon">📱</div>
+      <div class="practice-title">ENABLE MFA</div>
+      <p>Multi-Factor Authentication adds an extra layer. Google reports MFA blocks 99% of automated attacks.</p>
+    </div>
+    <div class="practice">
+      <div class="practice-icon">🔄</div>
+      <div class="practice-title">REGULAR UPDATES</div>
+      <p>Keep software and systems updated. WannaCry ransomware spread globally due to unpatched systems.</p>
+    </div>
+    <div class="practice">
+      <div class="practice-icon">🛡️</div>
+      <div class="practice-title">FIREWALL USAGE</div>
+      <p>Firewalls block unauthorized access between networks, acting as the first line of network defense.</p>
+    </div>
+    <div class="practice">
+      <div class="practice-icon">💾</div>
+      <div class="practice-title">3-2-1 BACKUP</div>
+      <p>3 copies of data, on 2 different storage types, with 1 offsite backup to prevent data loss.</p>
+    </div>
+    <div class="practice">
+      <div class="practice-icon">🧠</div>
+      <div class="practice-title">SECURITY TRAINING</div>
+      <p>Humans are the weakest link. Regular training reduces phishing and social engineering success rates.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- About -->
+<section class="section">
+  <div class="section-header">
+    <span class="section-num">06</span>
+    <h2>About This Project</h2>
+  </div>
+  <div class="profile-box">
+    <div class="avatar">TM</div>
+    <div class="profile-info">
+      <h3>Thajmeel Muhammed</h3>
+      <p>
+        FYUGP Summer Internship — Cloud DevOps & Cybersecurity<br>
+        IPSR Solutions Ltd · MES College Erumely<br>
+        Mission: SecureStack — Deploy, Defend, Demonstrate
+      </p>
+      <div class="profile-tags">
+        <span class="tag">CLOUD DEVOPS</span>
+        <span class="tag">CYBERSECURITY</span>
+        <span class="tag">GITHUB PAGES</span>
+        <span class="tag">HTTPS</span>
+        <span class="tag">CIA TRIAD</span>
+        <span class="tag">IPSR 2026</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Thajmeel Muhammed — IPSR SecureStack Internship Task</p>
+  <div class="status">
+    <div class="status-dot"></div>
+    SYSTEM SECURE
+  </div>
+</footer>
+
+</body>
+</html>
